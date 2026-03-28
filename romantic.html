@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartita para mi amor - Mi Universo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('Captura de pantalla 2026-03-03 022448.png');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            color: #ffffff;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* humo suave sobre el fondo */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.12), transparent 35%),
+                        radial-gradient(circle at 75% 20%, rgba(100, 190, 255, 0.08), transparent 40%),
+                        radial-gradient(circle at 50% 75%, rgba(186, 85, 211, 0.1), transparent 45%);
+            pointer-events: none;
+            animation: smokeShift 15s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes smokeShift {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.8; }
+            50% { transform: translate(10px, -10px) scale(1.02); opacity: 0.9; }
+            100% { transform: translate(-10px, 10px) scale(1); opacity: 0.8; }
+        }
+
+        @keyframes cosmicFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            animation: universeDrift 20s linear infinite;
+        }
+
+        .star {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: twinkle 2s infinite ease-in-out, starDrift 15s linear infinite;
+            box-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+        }
+
+        .star.bright {
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.8), 0 0 15px rgba(255, 255, 255, 0.4);
+            animation-duration: 1.5s, 20s;
+        }
+
+        .star.super-bright {
+            background: linear-gradient(45deg, #ffffff, #e6f3ff);
+            box-shadow: 0 0 12px rgba(255, 255, 255, 1), 0 0 25px rgba(173, 216, 230, 0.6), 0 0 40px rgba(135, 206, 235, 0.3);
+            animation-duration: 1s, 25s;
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: linear-gradient(45deg, #ffffff, #e6f3ff);
+            border-radius: 50%;
+            animation: shootingStar 4s linear infinite;
+            opacity: 0;
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+        }
+
+        .shooting-star::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), rgba(173, 216, 230, 0.6), transparent);
+            transform: rotate(45deg);
+            transform-origin: 0 0;
+            box-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+        }
+
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.3) 0%, rgba(30, 144, 255, 0.2) 50%, transparent 70%);
+            animation: nebulaFloat 25s ease-in-out infinite;
+            filter: blur(20px);
+        }
+
+        .galaxy {
+            position: absolute;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, rgba(255, 20, 147, 0.4), rgba(138, 43, 226, 0.4), rgba(30, 144, 255, 0.4), rgba(255, 20, 147, 0.4));
+            animation: galaxySpin 30s linear infinite;
+            filter: blur(15px);
+        }
+
+        .cosmic-dust {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: dustFloat 10s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes starDrift {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(10px, -5px) rotate(90deg); }
+            50% { transform: translate(-5px, 10px) rotate(180deg); }
+            75% { transform: translate(-10px, -10px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        @keyframes universeDrift {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-20px, -10px) rotate(1deg); }
+        }
+
+        @keyframes shootingStar {
+            0% { opacity: 0; transform: translateX(-100px) translateY(-100px); }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { opacity: 0; transform: translateX(100vw) translateY(100vh); }
+        }
+
+        @keyframes nebulaFloat {
+            0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            33% { transform: translate(30px, -20px) scale(1.1) rotate(120deg); }
+            66% { transform: translate(-20px, 30px) scale(0.9) rotate(240deg); }
+        }
+
+        @keyframes galaxySpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        @keyframes dustFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.6; }
+            25% { transform: translate(20px, -15px) rotate(90deg); opacity: 1; }
+            50% { transform: translate(-10px, 25px) rotate(180deg); opacity: 0.8; }
+            75% { transform: translate(-25px, -10px) rotate(270deg); opacity: 0.4; }
+        }
+
+        .envelope {
+            position: relative;
+            width: 400px;
+            height: 250px;
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.5s ease;
+            z-index: 10;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+        }
+
+        .envelope::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.1) 10px,
+                rgba(255, 255, 255, 0.1) 20px
+            );
+            pointer-events: none;
+        }
+
+        .envelope-front {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .envelope-stamp {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #ff6b6b 0%, #ee5a52 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .envelope-address {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 1.4rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .heart-icon {
+            color: #ff6b6b;
+            font-size: 1.8rem;
+            margin: 0 5px;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.8);
+            animation: heartbeat 2s infinite ease-in-out;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .envelope-instruction {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        .envelope:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .envelope:hover .heart-icon {
+            animation: heartbeat 1s infinite ease-in-out;
+        }
+
+        .letter {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            width: 600px;
+            max-width: 90vw;
+            height: 400px;
+            background: linear-gradient(145deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.8s ease;
+            z-index: 20;
+            color: #2c3e50;
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            overflow-y: auto;
+        }
+
+        .letter.opened {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #4a90e2;
+            padding-bottom: 15px;
+        }
+
+        .letter-title {
+            font-size: 2rem;
+            color: #4a90e2;
+            font-family: 'Brush Script MT', cursive;
+            margin-bottom: 10px;
+        }
+
+        .letter-subtitle {
+            font-size: 1.2rem;
+            color: #357abd;
+            font-style: italic;
+        }
+
+        .letter-content {
+            font-size: 1.1rem;
+            text-align: justify;
+            margin-top: 20px;
+        }
+
+        .message {
+            border-right: 2px solid #4a90e2;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow: hidden;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 30px;
+            font-style: italic;
+            color: #4a90e2;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+            transition: background 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #357abd;
+        }
+
+        .music-controls {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            gap: 10px;
+            z-index: 25;
+        }
+
+        .music-btn {
+            background: rgba(74, 144, 226, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            background: rgba(74, 144, 226, 1);
+            transform: scale(1.1);
+        }
+
+        .music-btn.muted {
+            background: rgba(255, 107, 107, 0.8);
+        }
+
+        .music-btn.muted:hover {
+            background: rgba(255, 107, 107, 1);
+        }
+
+        @media (max-width: 768px) {
+            .envelope {
+                width: 300px;
+                height: 200px;
+            }
+
+            .envelope-stamp {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+                top: 10px;
+                right: 10px;
+            }
+
+            .envelope-address {
+                font-size: 1.2rem;
+            }
+
+            .heart-icon {
+                font-size: 1.5rem;
+            }
+
+            .letter {
+                width: 90vw;
+                height: 70vh;
+                padding: 20px;
+            }
+
+            .letter-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="envelope" id="envelope">
+        <div class="envelope-stamp">💌</div>
+        <div class="envelope-front">
+            <div class="envelope-address">
+                Para mi niña <span class="heart-icon">❤️</span>
+            </div>
+            <div class="envelope-instruction">
+                Haz clic para abrir
+            </div>
+        </div>
+    </div>
+
+    <div class="letter" id="letter">
+        <div class="music-controls">
+            <button class="music-btn" id="muteBtn" title="Silenciar música">🔊</button>
+        </div>
+        <button class="close-btn" id="closeBtn">×</button>
+
+        <div class="letter-header">
+            <div class="letter-title"> Para mi niña, el amor de mi vida💙</div>
+            <div class="letter-subtitle">Mi universo entero</div>
+        </div>
+
+        <div class="letter-content">
+            <div class="message" id="message"></div>
+        </div>
+
+        <div class="signature">
+            Con todo mi amor,<br>
+            Tu universo
+        </div>
+    </div>
+
+    <!-- Música romántica de YouTube -->
+    <iframe id="youtubePlayer" width="0" height="0"
+        src="https://www.youtube.com/embed/xU8SVe0MEMQ?autoplay=1&loop=1&playlist=xU8SVe0MEMQ&controls=0&showinfo=0&modestbranding=1&iv_load_policy=3&enablejsapi=1"
+        frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="display: none;">
+    </iframe>
+
+    <script>
+        // Crear elementos del universo dinámico
+        const starsContainer = document.getElementById('stars');
+
+        // Crear estrellas normales
+        for (let i = 0; i < 120; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 2 + 1 + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDelay = Math.random() * 15 + 's';
+            star.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Crear estrellas brillantes
+        for (let i = 0; i < 20; i++) {
+            const star = document.createElement('div');
+            star.className = 'star bright';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 2 + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDelay = Math.random() * 15 + 's';
+            star.style.animationDuration = (Math.random() * 15 + 15) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Crear estrellas súper brillantes (estrellas principales)
+        for (let i = 0; i < 5; i++) {
+            const star = document.createElement('div');
+            star.className = 'star super-bright';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 4 + 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDelay = Math.random() * 20 + 's';
+            star.style.animationDuration = (Math.random() * 20 + 20) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Crear nebulosas
+        for (let i = 0; i < 3; i++) {
+            const nebula = document.createElement('div');
+            nebula.className = 'nebula';
+            nebula.style.left = Math.random() * 80 + '%';
+            nebula.style.top = Math.random() * 80 + '%';
+            nebula.style.width = (Math.random() * 200 + 100) + 'px';
+            nebula.style.height = nebula.style.width;
+            nebula.style.animationDelay = Math.random() * 25 + 's';
+            starsContainer.appendChild(nebula);
+        }
+
+        // Crear galaxias
+        for (let i = 0; i < 2; i++) {
+            const galaxy = document.createElement('div');
+            galaxy.className = 'galaxy';
+            galaxy.style.left = Math.random() * 70 + '%';
+            galaxy.style.top = Math.random() * 70 + '%';
+            galaxy.style.width = (Math.random() * 150 + 80) + 'px';
+            galaxy.style.height = galaxy.style.width;
+            galaxy.style.animationDelay = Math.random() * 30 + 's';
+            starsContainer.appendChild(galaxy);
+        }
+
+        // Crear polvo cósmico
+        for (let i = 0; i < 50; i++) {
+            const dust = document.createElement('div');
+            dust.className = 'cosmic-dust';
+            dust.style.left = Math.random() * 100 + '%';
+            dust.style.top = Math.random() * 100 + '%';
+            dust.style.animationDelay = Math.random() * 10 + 's';
+            dust.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            starsContainer.appendChild(dust);
+        }
+
+        // Función para crear estrellas fugaces
+        function createShootingStar() {
+            const shootingStar = document.createElement('div');
+            shootingStar.className = 'shooting-star';
+
+            // Posición inicial aleatoria
+            const startX = Math.random() * 120 - 10; // -10% to 110%
+            const startY = Math.random() * 60 - 10;  // -10% to 50%
+
+            shootingStar.style.left = startX + '%';
+            shootingStar.style.top = startY + '%';
+
+            // Ángulo aleatorio para la trayectoria
+            const angle = Math.random() * 60 + 15; // 15° to 75°
+            shootingStar.style.transform = `rotate(${angle}deg)`;
+
+            // Duración aleatoria
+            const duration = Math.random() * 2 + 2; // 2-4 segundos
+            shootingStar.style.animationDuration = duration + 's';
+
+            shootingStar.style.animationDelay = Math.random() * 2 + 's';
+            starsContainer.appendChild(shootingStar);
+
+            // Remover la estrella fugaz después de la animación
+            setTimeout(() => {
+                if (shootingStar.parentNode) {
+                    shootingStar.parentNode.removeChild(shootingStar);
+                }
+            }, (duration + 1) * 1000);
+        }
+
+        // Crear estrellas fugaces periódicamente (cada 6-12 segundos)
+        setInterval(createShootingStar, 6000 + Math.random() * 6000);
+
+        // Elementos
+        const envelope = document.getElementById('envelope');
+        const letter = document.getElementById('letter');
+        const closeBtn = document.getElementById('closeBtn');
+        const youtubePlayer = document.getElementById('youtubePlayer');
+        const muteBtn = document.getElementById('muteBtn');
+
+        let isMuted = false;
+
+        // Mensaje completo
+        const fullMessage = `En un universo lleno de estrellas, tú eres la que más brilla para mí. Aunque estemos lejos, siempre estás presente en cada pensamiento y en cada latido de mi corazón. No importa la distancia, porque tú siempre serás mi lugar favorito en todo el universo, eres el amor de mi vida y nunca te voy a dejar ir, voy a estar contigo como los astronomos miran a las estrellas mas bellas, te amo mucho mi niña preciosa, ahora no estamos juntos pero el dia en el que lo estemos, nunca te voy a soltar 💙🫶🏻`;
+
+        // Función para abrir la carta
+        function openLetter() {
+            envelope.classList.add('opened');
+            setTimeout(() => {
+                letter.classList.add('opened');
+                // Activar música de YouTube
+                try {
+                    youtubePlayer.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+                } catch(e) {
+                    console.log('YouTube autoplay may be blocked');
+                }
+                typeMessage();
+            }, 500);
+        }
+
+        // Función para cerrar la carta
+        function closeLetter() {
+            letter.classList.remove('opened');
+            setTimeout(() => {
+                envelope.classList.remove('opened');
+                // Pausar YouTube
+                youtubePlayer.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+                // Resetear estado de botones
+                isMuted = false;
+                youtubePlayer.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
+                muteBtn.textContent = '🔊';
+                muteBtn.classList.remove('muted');
+            }, 800);
+        }
+
+        // Función para silenciar/activar música
+        function toggleMute() {
+            isMuted = !isMuted;
+            if (isMuted) {
+                youtubePlayer.contentWindow.postMessage('{"event":"command","func":"mute","args":""}', '*');
+                muteBtn.textContent = '🔇';
+            } else {
+                youtubePlayer.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
+                muteBtn.textContent = '🔊';
+            }
+            muteBtn.classList.toggle('muted', isMuted);
+        }
+
+        // Función de escritura del mensaje
+        function typeMessage() {
+            const messageElement = document.getElementById('message');
+            messageElement.textContent = '';
+            let i = 0;
+            const typingSpeed = 50; // Velocidad de escritura
+
+            function type() {
+                if (i < fullMessage.length) {
+                    messageElement.textContent += fullMessage.charAt(i);
+                    i++;
+                    setTimeout(type, typingSpeed);
+                }
+            }
+
+            type();
+        }
+
+        // Event listeners
+        envelope.addEventListener('click', openLetter);
+        closeBtn.addEventListener('click', closeLetter);
+        muteBtn.addEventListener('click', toggleMute);
+
+        // Permitir abrir con Enter
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !letter.classList.contains('opened')) {
+                openLetter();
+            }
+        });
+    </script>
+</body>
+</html>
